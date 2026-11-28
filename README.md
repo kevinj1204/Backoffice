@@ -12,6 +12,7 @@ Beveiligd met één wachtwoord. Na inloggen blijf je 30 dagen ingelogd op dat ap
 | `api/login.js` | In- en uitloggen |
 | `api/apps.js` | Apps ophalen en opslaan |
 | `api/_lib.js` | Wachtwoordcontrole, cookie en opslag |
+| `filament/index.html` | Filament Finder (intern): Creality-filament kiezen voor de K2 — op `/filament/` |
 
 ## Live zetten
 

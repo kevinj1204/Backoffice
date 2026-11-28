@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filament Finder · The Light Portraits (intern)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;
+  --text:#eef0f4;--muted:#9aa3b2;--accent:#22c55e;--accent2:#16a34a;
+  --warn:#f59e0b;--bad:#ef4444;--chip:#252a34;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.45}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#22c55e,#0ea5e9);display:grid;place-items:center;font-weight:800;color:#06210f}
+header h1{font-size:20px;margin:0}
+header p{margin:0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--line);margin-bottom:16px;width:fit-content}
+.tabs button{background:none;border:0;color:var(--muted);padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--panel2);color:var(--text)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;grid-template-columns:1.25fr .9fr;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.progress{display:flex;gap:6px;margin-bottom:16px}
+.progress span{flex:1;height:5px;border-radius:4px;background:var(--line)}
+.progress span.on{background:var(--accent)}
+.step-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+h2{margin:0 0 14px;font-size:21px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.opt{background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:13px;cursor:pointer;text-align:left;color:var(--text);font:inherit;transition:.15s}
+.opt:hover{border-color:#3d4452}
+.opt.on{border-color:var(--accent);background:#14261b}
+.opt b{display:block;font-size:15px;margin-bottom:3px}
+.opt small{color:var(--muted);font-size:12.5px}
+.opt .ico{font-size:22px;display:block;margin-bottom:6px}
+.nav{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.btn{background:var(--accent);color:#04130a;border:0;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+@media(max-width:520px){.toggles{grid-template-columns:1fr}}
+.tg{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px;cursor:pointer}
+.tg input{accent-color:var(--accent);width:17px;height:17px}
+.tg.num input{width:70px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 6px}
+.hint{color:var(--muted);font-size:12.5px;margin-top:8px}
+.spool{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.spool svg{flex:none}
+.side h3{margin:0 0 10px;font-size:15px}
+.answers{list-style:none;padding:0;margin:0;font-size:13.5px}
+.answers li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.answers li span:first-child{color:var(--muted)}
+.result-top{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--muted);margin:0 4px 4px 0}
+.badge.g{background:#123222;color:#4ade80}
+.badge.w{background:#3a2a0a;color:#fbbf24}
+.badge.r{background:#3a1212;color:#f87171}
+.pick-name{font-size:26px;font-weight:800;margin:2px 0 4px}
+.pick-type{color:var(--muted);font-size:14px;margin-bottom:8px}
+.alert{border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px}
+.alert.w{background:#2a1f08;border:1px solid #5c4210}
+.alert.g{background:#0f2418;border:1px solid #1d5234}
+.settings{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}
+.set{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.set span{display:block;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.set b{font-size:15px}
+.ratings{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+@media(max-width:520px){.ratings{grid-template-columns:repeat(3,1fr)}}
+.rt{background:var(--panel2);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--muted)}
+.dots{display:flex;gap:3px;justify-content:center;margin-top:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.alts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:600px){.alts{grid-template-columns:1fr}}
+.alt{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.alt:hover{border-color:#3d4452}
+.alt b{display:block}
+.alt small{color:var(--muted)}
+.sec{margin-top:18px}
+.sec h4{margin:0 0 6px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0;background:var(--panel);cursor:pointer;white-space:nowrap}
+td .dots{justify-content:flex-start}
+.tablewrap{overflow-x:auto}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input,.filters select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 11px;font:inherit;font-size:14px}
+.filters input{flex:1;min-width:180px}
+.muted{color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--accent);color:#04130a;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.foot{color:var(--muted);font-size:12px;margin-top:22px;text-align:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">TLP</div>
+    <div>
+      <h1>Filament Finder</h1>
+      <p>Intern · alleen Creality · ingesteld op Creality K2 · <a href="/">← Backoffice</a></p>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="on" data-tab="quiz">Finder</button>
+    <button data-tab="chart">Filamentkaart</button>
+    <button data-tab="tips">Tips</button>
+  </div>
+
+  <!-- QUIZ -->
+  <section id="tab-quiz">
+    <div class="grid">
+      <div class="card" id="quizCard"></div>
+      <div class="card side">
+        <div class="spool" id="spoolBox"></div>
+        <h3>Jouw antwoorden</h3>
+        <ul class="answers" id="answerList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHART -->
+  <section id="tab-chart" class="hidden">
+    <div class="card">
+      <div class="filters">
+        <input id="q" placeholder="Zoek filament… (bv. PETG, Silk, CF)">
+        <select id="fType">
+          <option value="">Alle types</option>
+        </select>
+        <select id="fPrinter"><option value="">Alle printers</option></select>
+      </div>
+      <div class="tablewrap"><table id="chartTable"></table></div>
+      <p class="hint">Scores 1–5 zijn een vergelijking tussen deze filamenten onderling, geen labwaarden. Klik op een kolomkop om te sorteren.</p>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tab-tips" class="hidden">
+    <div class="card" id="tipsCard"></div>
+  </section>
+
+  <p class="foot">Startinstellingen zijn startpunten — check altijd het label op de spoel en Creality Print. Productnamen volgens Creality.</p>
+</div>
+<div class="toast" id="toast">Gekopieerd ✓</div>
+
+<script>
+/* ================= DATA ================= */
+// Ratings 1–5: ease, strength, heat, outdoor, flex, water
+// needs: enclosure 0=geen,1=aanbevolen,2=verplicht · chamber: actief verwarmde kamer nodig · hardened · dry 0/1/2 · minHotend °C
+const FILAMENTS = [
+ {id:"hyper-pla",name:"Hyper PLA",type:"PLA",color:"#e5e7eb",ease:5,strength:3,heat:1,outdoor:1,flex:1,water:2,looks:["plain"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:0,minHotend:230},cfs:true,
+  set:{nozzle:"190–230 °C",bed:"45–60 °C",speed:"tot 600 mm/s",fan:"100%",dry:"50 °C · 4–6 u (indien nodig)"},
+  best:"Decoratie, prototypes, cadeaus, snelle prints",desc:"Creality's high-speed PLA: makkelijk, strak en snel. De standaard keuze voor bijna alles binnenshuis.",
+  variants:"Ook als Hyper PLA RFID (auto-herkenning in CFS)"},
+ {id:"ender-pla-plus",name:"Ender PLA+",type:"PLA+",color:"#9ca3af",ease:5,strength:4,heat:1,outdoor:1,flex:2,water:2,looks:["plain"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:0,minHotend:230},cfs:true,
+  set:{nozzle:"200–230 °C",bed:"50–60 °C",speed:"tot 300 mm/s",fan:"100%",dry:"50 °C · 4–6 u"},
+  best:"Nuttige huishoudspullen, houders, cosplay-onderdelen",desc:"Taaier dan gewone PLA en breekt minder snel, maar print net zo makkelijk."},
+ {id:"cr-pla-matte",name:"CR-PLA Matte",type:"Matte PLA",color:"#64748b",ease:5,strength:3,heat:1,outdoor:1,flex:1,water:2,looks:["matte"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:0,minHotend:220},cfs:true,
+  set:{nozzle:"190–220 °C",bed:"50–60 °C",speed:"50–250 mm/s",fan:"100%",dry:"50 °C · 4–6 u"},
+  best:"Props, figuren, productfoto-modellen",desc:"Mat oppervlak dat laaglijnen verbergt — oogt meteen premium."},
+ {id:"soleyin-ultra-pla",name:"Soleyin Ultra PLA",type:"Matte PLA",color:"#d6b4a8",ease:5,strength:3,heat:1,outdoor:1,flex:1,water:2,looks:["matte","plain"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:0,minHotend:230},cfs:true,
+  set:{nozzle:"200–230 °C",bed:"50–60 °C",speed:"tot 300 mm/s",fan:"100%",dry:"50 °C · 4–6 u"},
+  best:"Budget-decoratie in matte kleuren",desc:"Voordelige PLA met matte kleurvarianten (o.a. Matte Rose Stone)."},
+ {id:"cr-silk",name:"CR-Silk PLA",type:"Silk PLA",color:"#d4af37",ease:4,strength:2,heat:1,outdoor:1,flex:1,water:2,looks:["silk"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:1,minHotend:230},cfs:true,
+  set:{nozzle:"200–230 °C",bed:"50–60 °C",speed:"50–150 mm/s (langzamer = meer glans)",fan:"100%",dry:"50 °C · 6 u"},
+  best:"Vazen, trofeeën, badges, glanzende decoratie",desc:"Zijdeachtige metallic glans. Minder sterk tussen lagen — vooral voor de looks."},
+ {id:"cr-wood",name:"CR-Wood PLA",type:"Specialty PLA",color:"#a0703f",ease:4,strength:2,heat:1,outdoor:1,flex:1,water:1,looks:["special","wood"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:1,minHotend:220},cfs:false,
+  set:{nozzle:"190–220 °C",bed:"50–60 °C",speed:"40–150 mm/s",fan:"100%",dry:"50 °C · 6 u",extra:"0.6 mm nozzle aanbevolen (minder verstoppen)"},
+  best:"Houtlook decoratie, props, fotodecor",desc:"PLA met houtvezels — kan geschuurd en gebeitst worden."},
+ {id:"hyper-pla-luminous",name:"Hyper PLA Luminous",type:"Specialty PLA",color:"#bef264",ease:4,strength:3,heat:1,outdoor:1,flex:1,water:2,looks:["special","glow"],
+  needs:{enclosure:0,chamber:false,hardened:true,dry:0,minHotend:230},cfs:true,
+  set:{nozzle:"200–230 °C",bed:"45–60 °C",speed:"tot 300 mm/s",fan:"100%",dry:"50 °C · 4–6 u",extra:"Glow-pigment is schurend → gehard stalen nozzle"},
+  best:"Glow-in-the-dark props, Halloween, kids-items",desc:"Licht op in het donker na opladen. Ook als RFID-variant."},
+ {id:"hyper-pla-rainbow",name:"Hyper PLA Rainbow",type:"Specialty PLA",color:"url(#rb)",ease:5,strength:3,heat:1,outdoor:1,flex:1,water:2,looks:["special","rainbow"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:0,minHotend:230},cfs:true,
+  set:{nozzle:"190–230 °C",bed:"45–60 °C",speed:"tot 600 mm/s",fan:"100%",dry:"50 °C · 4–6 u"},
+  best:"Kleurverloop-vazen, cadeaus, webshop-items",desc:"Kleurverloop in één spoel (o.a. Wild Blossom, Spring Lake). Zie ook Hyper PLA RFID Stardust voor glitter."},
+ {id:"hyper-pla-cf",name:"Hyper PLA-CF",type:"PLA-CF",color:"#27272a",ease:4,strength:4,heat:2,outdoor:1,flex:1,water:2,looks:["carbon","matte"],
+  needs:{enclosure:0,chamber:false,hardened:true,dry:1,minHotend:240},cfs:true,
+  set:{nozzle:"200–240 °C",bed:"45–60 °C",speed:"tot 300 mm/s",fan:"100%",dry:"55 °C · 6 u",extra:"Gehard stalen nozzle verplicht"},
+  best:"Stijve onderdelen, drone-/cameraparts met carbon-look",desc:"PLA met carbonvezel: stijver, mat en strak, nog steeds makkelijk te printen."},
+ {id:"cr-petg",name:"CR-PETG",type:"PETG",color:"#38bdf8",ease:4,strength:4,heat:3,outdoor:3,flex:2,water:5,looks:["plain"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:1,minHotend:250},cfs:true,
+  set:{nozzle:"220–250 °C",bed:"70–80 °C",speed:"50–200 mm/s",fan:"30–60%",dry:"65 °C · 6 u"},
+  best:"Functionele onderdelen, bakjes, spullen bij water",desc:"Budget-PETG: taai, waterbestendig en beter tegen warmte dan PLA."},
+ {id:"hyper-petg",name:"Hyper PETG",type:"PETG",color:"#0ea5e9",ease:4,strength:4,heat:3,outdoor:3,flex:2,water:5,looks:["plain"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:1,minHotend:260},cfs:true,
+  set:{nozzle:"230–260 °C",bed:"70–80 °C",speed:"tot 300 mm/s",fan:"30–60%",dry:"65 °C · 6 u"},
+  best:"Snelle functionele prints, auto-accessoires, outdoor licht",desc:"High-speed PETG met betere flow. Droog houden tegen stringing."},
+ {id:"hyper-petg-cf",name:"Hyper PETG-CF",type:"PETG-CF",color:"#334155",ease:3,strength:4,heat:3,outdoor:4,flex:1,water:4,looks:["carbon","matte"],
+  needs:{enclosure:0,chamber:false,hardened:true,dry:2,minHotend:270},cfs:true,
+  set:{nozzle:"240–270 °C",bed:"70–80 °C",speed:"tot 250 mm/s",fan:"20–40%",dry:"65 °C · 8 u",extra:"Gehard stalen nozzle verplicht"},
+  best:"Stijve functionele onderdelen, statiefparts, mounts",desc:"PETG met carbonvezel: stijf, maatvast, matte technische look. Ook als RFID-variant."},
+ {id:"cr-tpu",name:"CR-TPU",type:"TPU 95A",color:"#f472b6",ease:2,strength:3,heat:2,outdoor:3,flex:5,water:4,looks:["plain"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:2,minHotend:230},cfs:false,
+  set:{nozzle:"210–230 °C",bed:"40–60 °C",speed:"30–60 mm/s",fan:"50–100%",dry:"55 °C · 8 u",extra:"Niet via de CFS — direct invoeren, retractie laag"},
+  best:"Telefoonhoesjes, demping, voetjes, flexibele grips",desc:"Rubberachtig en flexibel. Langzaam printen, en niet door de CFS."},
+ {id:"hp-tpu",name:"HP-TPU",type:"TPU 95A",color:"#fb7185",ease:3,strength:3,heat:2,outdoor:3,flex:5,water:4,looks:["plain"],
+  needs:{enclosure:0,chamber:false,hardened:false,dry:2,minHotend:240},cfs:false,
+  set:{nozzle:"220–240 °C",bed:"40–60 °C",speed:"tot 150 mm/s",fan:"50–100%",dry:"55 °C · 8 u",extra:"Niet via de CFS"},
+  best:"Snellere flexibele prints",desc:"Creality's high-speed TPU: flexibel maar sneller te printen dan CR-TPU."},
+ {id:"hyper-abs",name:"Hyper ABS",type:"ABS",color:"#6b7280",ease:2,strength:4,heat:4,outdoor:2,flex:2,water:4,looks:["plain"],
+  needs:{enclosure:2,chamber:false,hardened:false,dry:1,minHotend:280},cfs:true,
+  set:{nozzle:"240–280 °C",bed:"90–100 °C",speed:"tot 300 mm/s",fan:"0–30%",dry:"70 °C · 6 u",extra:"Behuizing dicht houden, ventileren (dampen)"},
+  best:"Hittebestendige onderdelen, auto-interieur, behuizingen",desc:"Taai en hittebestendig, maar krimpt: alleen in een gesloten printer."},
+ {id:"hp-asa",name:"HP ASA",type:"ASA",color:"#1f2937",ease:2,strength:4,heat:4,outdoor:5,flex:2,water:5,looks:["plain","matte"],
+  needs:{enclosure:2,chamber:false,hardened:false,dry:1,minHotend:280},cfs:true,
+  set:{nozzle:"240–280 °C",bed:"90–110 °C",speed:"tot 300 mm/s",fan:"0–30%",dry:"70 °C · 6 u",extra:"Behuizing nodig, ventileren"},
+  best:"Buiten: tuin, auto-exterieur, borden, mounts in de zon",desc:"UV- en weerbestendig: de beste keuze voor alles wat buiten blijft."},
+ {id:"hyper-pc",name:"Hyper PC",type:"PC",color:"#cbd5e1",ease:1,strength:5,heat:5,outdoor:4,flex:2,water:4,looks:["plain"],
+  needs:{enclosure:2,chamber:false,hardened:false,dry:2,minHotend:290},cfs:false,
+  set:{nozzle:"260–290 °C",bed:"100–110 °C",speed:"tot 200 mm/s",fan:"0–20%",dry:"80 °C · 8 u",extra:"Behuizing + verwarmde kamer helpt tegen warping"},
+  best:"Zeer sterke, hittebestendige onderdelen",desc:"Polycarbonaat: extreem taai en hittebestendig. Moeilijk, altijd droog printen."},
+ {id:"hyper-ppa-cf",name:"Hyper PPA-CF",type:"Nylon CF (PPA-CF)",color:"#18181b",ease:1,strength:5,heat:5,outdoor:4,flex:1,water:3,looks:["carbon","matte"],
+  needs:{enclosure:2,chamber:true,hardened:true,dry:2,minHotend:320},cfs:false,
+  set:{nozzle:"290–320 °C",bed:"100–110 °C",speed:"tot 200 mm/s",fan:"0–20%",dry:"80–90 °C · 8–12 u",extra:"Gehard nozzle, verwarmde kamer, direct uit de droger printen"},
+  best:"Engineering-parts, hoge belasting, motor-/rigonderdelen",desc:"Nylon met carbonvezel: het sterkste en meest hittebestendige uit de Creality-lijn."}
+];
+
+// Printer-eigenschappen: standaardwaarden, door gebruiker aan te passen
+const PRINTERS = [
+ {id:"__K2__"},
+ {id:"k2plus",name:"K2 Plus (Combo)",enclosed:true,chamber:true,hardened:true,maxHotend:350,cfs:true},
+ {id:"k2pro",name:"K2 Pro (Combo)",enclosed:true,chamber:true,hardened:true,maxHotend:350,cfs:true},
+ {id:"k2",name:"K2 (Combo) · mijn printer",enclosed:true,chamber:false,hardened:true,maxHotend:300,cfs:true},
+ {id:"k1max",name:"K1 Max",enclosed:true,chamber:false,hardened:true,maxHotend:300,cfs:false},
+ {id:"k1c",name:"K1C",enclosed:true,chamber:false,hardened:true,maxHotend:300,cfs:false},
+ {id:"k1",name:"K1",enclosed:true,chamber:false,hardened:false,maxHotend:300,cfs:false},
+ {id:"hi",name:"Hi / Hi Combo",enclosed:false,chamber:false,hardened:true,maxHotend:300,cfs:true},
+ {id:"sparkx",name:"SPARKX i7",enclosed:false,chamber:false,hardened:false,maxHotend:300,cfs:false},
+ {id:"e3v3",name:"Ender-3 V3 / V3 Plus",enclosed:false,chamber:false,hardened:false,maxHotend:300,cfs:false},
+ {id:"e3ke",name:"Ender-3 V3 KE",enclosed:false,chamber:false,hardened:false,maxHotend:300,cfs:false},
+ {id:"e3se",name:"Ender-3 V3 SE",enclosed:false,chamber:false,hardened:false,maxHotend:260,cfs:false},
+ {id:"e5max",name:"Ender-5 Max",enclosed:false,chamber:false,hardened:false,maxHotend:300,cfs:false},
+ {id:"none",name:"Nog geen printer / maakt niet uit",enclosed:true,chamber:true,hardened:true,maxHotend:350,cfs:false,any:true}
+];
+
+(()=>{const i=PRINTERS.findIndex(p=>p.id==="k2");const k=PRINTERS.splice(i,1)[0];PRINTERS[PRINTERS.findIndex(p=>p.id==="__K2__")]=k;})();
+const STEPS = [
+ {key:"use",label:"Wat ga je maken?",opts:[
+   {v:"decor",i:"🎁",t:"Decoratie & cadeaus",d:"Beeldjes, vazen, fotodecor"},
+   {v:"home",i:"🏠",t:"Handige spullen",d:"Houders, bakjes, organizers"},
+   {v:"mech",i:"⚙️",t:"Sterke onderdelen",d:"Mounts, beugels, rig-parts"},
+   {v:"flex",i:"🌀",t:"Iets flexibels",d:"Hoesjes, demping, grips"},
+   {v:"cosplay",i:"🎭",t:"Cosplay & props",d:"Fotoshoot-props, maskers"}]},
+ {key:"env",label:"Waar komt het terecht?",opts:[
+   {v:"indoor",i:"🛋️",t:"Binnen",d:"Kamertemperatuur"},
+   {v:"hot",i:"🚗",t:"Ergens warm",d:"Auto, zonnige vensterbank, bij lampen"},
+   {v:"outdoor",i:"☀️",t:"Buiten",d:"Zon en regen"},
+   {v:"water",i:"💧",t:"Bij water",d:"Badkamer, keuken, vochtig"}]},
+ {key:"look",label:"Welke look wil je?",opts:[
+   {v:"plain",i:"🎨",t:"Effen kleur",d:"Gewoon strak"},
+   {v:"matte",i:"🪨",t:"Mat",d:"Laaglijnen minder zichtbaar"},
+   {v:"silk",i:"✨",t:"Silk / glans",d:"Metallic glans"},
+   {v:"special",i:"🪵",t:"Iets speciaals",d:"Hout, glow, rainbow"},
+   {v:"carbon",i:"🖤",t:"Carbon / technisch",d:"Matte carbon-look"}]},
+ {key:"printer",label:"Welke Creality-printer gebruik je?",printer:true},
+ {key:"fuss",label:"Hoeveel gedoe is oké?",opts:[
+   {v:"easy",i:"😌",t:"Makkelijk houden",d:"Laden en printen"},
+   {v:"some",i:"🔧",t:"Beetje tunen mag",d:"Temperatuur/koeling bijstellen"},
+   {v:"eng",i:"🧪",t:"Engineering-filament",d:"Drogen, gehard nozzle, behuizing"}]}
+];
+
+/* ================= STATE ================= */
+const st = {step:-1, a:{}, hw:null};
+function store(k,v){try{localStorage.setItem("tlp-ff-"+k,JSON.stringify(v))}catch(e){}}
+function load(k){try{return JSON.parse(localStorage.getItem("tlp-ff-"+k))}catch(e){return null}}
+const saved = load("printer");
+if(saved && saved.id){st.a.printer = saved.id; st.hw = saved.hw;}
+else { const k2=PRINTERS.find(p=>p.id==="k2"); st.a.printer="k2"; st.hw={...k2,dryer:false}; }
+
+/* ================= LOGIC ================= */
+const LBL = {use:"Project",env:"Plek",look:"Look",printer:"Printer",fuss:"Gedoe"};
+function optText(key,v){ if(key==="printer") return (PRINTERS.find(p=>p.id===v)||{}).name||"—";
+  const s=STEPS.find(s=>s.key===key); const o=s&&s.opts.find(o=>o.v===v); return o?o.t:"—"; }
+
+function compat(f, hw){
+  const issues=[]; if(!hw || hw.any) return {ok:true,issues,soft:[]};
+  const soft=[];
+  if(f.needs.enclosure===2 && !hw.enclosed) issues.push("behuizing");
+  if(f.needs.chamber && !hw.chamber) issues.push("actief verwarmde kamer");
+  if(f.needs.hardened && !hw.hardened) issues.push("gehard stalen nozzle");
+  if(f.needs.minHotend > hw.maxHotend) issues.push(`hotend tot ${f.needs.minHotend} °C (jij: ${hw.maxHotend} °C)`);
+  if(f.needs.enclosure===1 && !hw.enclosed) soft.push("behuizing aanbevolen");
+  if(f.needs.dry===2 && !hw.dryer) soft.push("filamentdroger sterk aanbevolen");
+  return {ok:issues.length===0,issues,soft};
+}
+
+function score(f, a){
+  let s=0;
+  const W={
+    decor:{ease:2,strength:0,heat:0,outdoor:0,flex:0},
+    home:{ease:1.5,strength:1.5,heat:.8,outdoor:0,flex:.3},
+    mech:{ease:.4,strength:3,heat:1.2,outdoor:.3,flex:0},
+    flex:{ease:.5,strength:.5,heat:0,outdoor:0,flex:4},
+    cosplay:{ease:1.6,strength:1,heat:0,outdoor:0,flex:.3}
+  }[a.use]||{ease:1,strength:1};
+  for(const k in W) s += (f[k]||0)*W[k];
+  if(a.use==="flex" && f.flex<5) s-=40;
+  if(a.use!=="flex" && f.flex===5) s-=30;
+  if((a.use==="decor"||a.use==="cosplay") && f.ease<3) s-=6;
+
+  if(a.env==="hot"){ s += f.heat*2.5; if(f.heat<3) s-=18; }
+  if(a.env==="outdoor"){ s += f.outdoor*2.5; if(f.outdoor<3) s-=18; if(f.outdoor===5) s+=4; }
+  if(a.env==="water"){ s += f.water*2; if(f.water<4) s-=12; }
+
+  if(a.look){
+    if(f.looks.includes(a.look)) s+=9;
+    else if(a.look==="plain" && f.looks.some(l=>["silk","special","rainbow","glow","wood"].includes(l))) s-=6;
+    else if(a.look!=="plain") s-=4;
+  }
+
+  if(a.fuss==="easy"){ if(f.ease<4) s-=8*(4-f.ease); }
+  else if(a.fuss==="some"){ if(f.ease<3) s-=7*(3-f.ease); }
+  else if(a.fuss==="eng"){ s+= f.strength*.8 + f.heat*.5; }
+  return s;
+}
+
+function recommend(){
+  const a=st.a, hw=st.hw;
+  const ranked = FILAMENTS.map(f=>({f,s:score(f,a),c:compat(f,hw)})).sort((x,y)=>y.s-x.s);
+  const top = ranked[0];
+  const bestOk = ranked.find(r=>r.c.ok);
+  const main = top.c.ok ? top : bestOk;
+  const alts = ranked.filter(r=>r!==main && r!==top && r.c.ok).slice(0,2);
+  return {top, main, alts, blocked: !top.c.ok ? top : null};
+}
+
+/* ================= RENDER: QUIZ ================= */
+const $=s=>document.querySelector(s);
+function hwFor(id){ const p=PRINTERS.find(p=>p.id===id); if(!p) return null;
+  return {...p, dryer: st.hw && st.hw.id===id ? !!st.hw.dryer : false}; }
+
+function renderQuiz(){
+  const c=$("#quizCard");
+  if(st.step===-1){
+    c.innerHTML=`<div class="step-label">± 30 seconden</div>
+      <h2>Welk Creality-filament past bij je print?</h2>
+      <p class="muted">Beantwoord 5 vragen en je krijgt het beste Creality-filament, startinstellingen voor Creality Print, twee alternatieven én een waarschuwing als je printer iets mist.</p>
+      <div class="nav"><span></span><button class="btn" id="start">Vind mijn filament →</button></div>`;
+    $("#start").onclick=()=>{st.step=0;renderAll();};
+    return;
+  }
+  if(st.step>=STEPS.length){ renderResult(); return; }
+  const S=STEPS[st.step];
+  let body="";
+  if(S.printer){
+    body=`<div class="opts">${PRINTERS.map(p=>`<button class="opt ${st.a.printer===p.id?"on":""}" data-v="${p.id}">
+      <b>${p.name}</b><small>${p.any?"Geen beperkingen":[p.enclosed?"Gesloten":"Open",p.chamber?"verwarmde kamer":"",p.hardened?"gehard nozzle":"messing nozzle"].filter(Boolean).join(" · ")}</small></button>`).join("")}</div>`;
+    if(st.a.printer && st.a.printer!=="none"){
+      const h=st.hw;
+      body+=`<div class="toggles">
+        <label class="tg"><input type="checkbox" data-hw="enclosed" ${h.enclosed?"checked":""}>Behuizing (gesloten)</label>
+        <label class="tg"><input type="checkbox" data-hw="chamber" ${h.chamber?"checked":""}>Actief verwarmde kamer</label>
+        <label class="tg"><input type="checkbox" data-hw="hardened" ${h.hardened?"checked":""}>Gehard stalen nozzle</label>
+        <label class="tg"><input type="checkbox" data-hw="dryer" ${h.dryer?"checked":""}>Filamentdroger (bv. Space Pi)</label>
+        <label class="tg num">Max. hotend <input type="number" data-hw="maxHotend" value="${h.maxHotend}" min="200" max="400" step="5"> °C</label>
+      </div><p class="hint">Vooringevuld per model — pas aan als je een andere nozzle of upgrade hebt. Je keuze wordt onthouden.</p>`;
+    }
+  } else {
+    body=`<div class="opts">${S.opts.map(o=>`<button class="opt ${st.a[S.key]===o.v?"on":""}" data-v="${o.v}">
+      <span class="ico">${o.i}</span><b>${o.t}</b><small>${o.d}</small></button>`).join("")}</div>`;
+  }
+  c.innerHTML=`<div class="progress">${STEPS.map((_,i)=>`<span class="${i<=st.step?"on":""}"></span>`).join("")}</div>
+    <div class="step-label">Stap ${st.step+1} van ${STEPS.length}</div><h2>${S.label}</h2>${body}
+    <div class="nav"><button class="btn ghost" id="back">← Terug</button>
+    <button class="btn" id="next" ${st.a[S.key]?"":"disabled"}>${st.step===STEPS.length-1?"Toon resultaat":"Volgende →"}</button></div>`;
+  c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    st.a[S.key]=b.dataset.v;
+    if(S.printer){ st.hw=hwFor(b.dataset.v); savePrinter(); renderAll(); }
+    else { renderAll(); setTimeout(()=>{ if(st.step<STEPS.length){st.step++;renderAll();} },180); }
+  });
+  c.querySelectorAll("[data-hw]").forEach(inp=>inp.onchange=()=>{
+    const k=inp.dataset.hw; st.hw[k]= inp.type==="checkbox"?inp.checked:Number(inp.value)||st.hw[k]; savePrinter(); renderSide();
+  });
+  $("#back").onclick=()=>{st.step--;renderAll();};
+  $("#next").onclick=()=>{st.step++;renderAll();};
+}
+function savePrinter(){ store("printer",{id:st.a.printer,hw:st.hw}); }
+
+function dots(n){return `<div class="dots">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`}
+function needsBadges(f){
+  const b=[];
+  if(f.needs.enclosure===2) b.push(`<span class="badge w">Behuizing</span>`);
+  if(f.needs.enclosure===1) b.push(`<span class="badge">Behuizing aanbevolen</span>`);
+  if(f.needs.chamber) b.push(`<span class="badge w">Verwarmde kamer</span>`);
+  if(f.needs.hardened) b.push(`<span class="badge w">Gehard nozzle</span>`);
+  if(f.needs.dry===2) b.push(`<span class="badge w">Droogbox</span>`);
+  if(f.needs.dry===1) b.push(`<span class="badge">Droog houden</span>`);
+  b.push(f.cfs?`<span class="badge g">CFS ✓</span>`:`<span class="badge">Niet via CFS</span>`);
+  return b.join("");
+}
+
+function renderResult(){
+  const r=recommend(); const f=r.main.f; const c=$("#quizCard");
+  let warn="";
+  if(r.blocked){
+    warn=`<div class="alert w">⚠️ <b>Eigenlijk beste match: ${r.blocked.f.name}</b> — maar dat vraagt ${r.blocked.c.issues.join(", ")}. Hieronder de beste optie die wél op jouw ${optText("printer",st.a.printer)} werkt.</div>`;
+  } else {
+    warn=`<div class="alert g">✅ Werkt op jouw ${optText("printer",st.a.printer)}.</div>`;
+  }
+  if(r.main.c.soft.length) warn+=`<div class="alert w">💡 Let op: ${r.main.c.soft.join(", ")}.</div>`;
+  if(st.hw && st.hw.cfs && !f.cfs) warn+=`<div class="alert w">🔁 ${f.name} niet via de CFS laden — gebruik de externe spoelhouder / directe invoer.</div>`;
+
+  const s=f.set;
+  c.innerHTML=`<div class="step-label">Jouw resultaat</div>
+    <div class="result-top">
+      <div style="flex:1;min-width:220px">
+        <div class="pick-name">${f.name}</div>
+        <div class="pick-type">${f.type} · ${f.best}</div>
+        <div>${needsBadges(f)}</div>
+      </div>
+    </div>
+    <p>${f.desc}${f.variants?` <span class="muted">${f.variants}.</span>`:""}</p>
+    ${warn}
+    <div class="sec"><h4>Startinstellingen</h4>
+      <div class="settings">
+        <div class="set"><span>Nozzle</span><b>${s.nozzle}</b></div>
+        <div class="set"><span>Bed</span><b>${s.bed}</b></div>
+        <div class="set"><span>Snelheid</span><b>${s.speed}</b></div>
+        <div class="set"><span>Koeling</span><b>${s.fan}</b></div>
+        <div class="set"><span>Drogen</span><b>${s.dry}</b></div>
+      </div>
+      ${s.extra?`<p class="hint">➜ ${s.extra}</p>`:""}
+      <p class="hint">Tip: kies in Creality Print het Creality-profiel “${f.name}” als startpunt en check het label op de spoel.</p>
+    </div>
+    <div class="sec"><h4>Eigenschappen</h4>
+      <div class="ratings">
+        <div class="rt">Gemak${dots(f.ease)}</div><div class="rt">Sterkte${dots(f.strength)}</div>
+        <div class="rt">Hitte${dots(f.heat)}</div><div class="rt">Buiten${dots(f.outdoor)}</div><div class="rt">Flex${dots(f.flex)}</div>
+      </div></div>
+    <div class="sec"><h4>Alternatieven</h4>
+      <div class="alts">${r.alts.map(x=>`<div class="alt" data-id="${x.f.id}"><b>${x.f.name}</b><small>${x.f.type} · ${x.f.best}</small></div>`).join("")||`<p class="muted">Geen andere passende opties.</p>`}</div>
+    </div>
+    <div class="nav" style="flex-wrap:wrap">
+      <button class="btn ghost" id="restart">↺ Opnieuw</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn ghost" href="https://store.creality.com/eu/collections/materials" target="_blank" rel="noopener" style="text-decoration:none">Creality Store ↗</a>
+        <button class="btn" id="copy">Kopieer resultaat</button>
+      </div>
+    </div>`;
+  c.querySelectorAll(".alt").forEach(el=>el.onclick=()=>showDetail(el.dataset.id));
+  $("#restart").onclick=()=>{const p=st.a.printer; st.a={printer:p}; st.step=0; renderAll();};
+  $("#copy").onclick=()=>{
+    const txt=`Filament Finder (TLP intern)
+Project: ${optText("use",st.a.use)} · Plek: ${optText("env",st.a.env)} · Look: ${optText("look",st.a.look)}
+Printer: ${optText("printer",st.a.printer)} · Gedoe: ${optText("fuss",st.a.fuss)}
+
+Advies: ${f.name} (${f.type})
+Nozzle ${s.nozzle} · Bed ${s.bed} · Snelheid ${s.speed} · Koeling ${s.fan} · Drogen ${s.dry}${s.extra?"\n"+s.extra:""}
+Alternatieven: ${r.alts.map(x=>x.f.name).join(", ")||"—"}${r.blocked?`\nBeste match zonder beperkingen: ${r.blocked.f.name} (vraagt ${r.blocked.c.issues.join(", ")})`:""}`;
+    copy(txt);
+  };
+  renderSpool(f);
+}
+
+function showDetail(id){
+  const f=FILAMENTS.find(x=>x.id===id); const c=compat(f,st.hw); const s=f.set;
+  const old=$("#detail"); if(old) old.remove();
+  const d=document.createElement("div"); d.id="detail"; d.className="alert "+(c.ok?"g":"w");
+  d.innerHTML=`<b>${f.name}</b> — ${f.desc}<br><span class="muted">Nozzle ${s.nozzle} · Bed ${s.bed} · Koeling ${s.fan} · Drogen ${s.dry}</span>${c.ok?"":`<br>⚠️ Vraagt ${c.issues.join(", ")}`}`;
+  $("#quizCard .alts").after(d);
+}
+
+function renderSpool(f){
+  const fill = f ? f.color : "#2a2f3a";
+  $("#spoolBox").innerHTML=`<svg width="72" height="72" viewBox="0 0 72 72">
+    <defs><linearGradient id="rb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+    <circle cx="36" cy="36" r="34" fill="#11141a" stroke="#3a404c" stroke-width="2"/>
+    <circle cx="36" cy="36" r="27" fill="${fill}"/>
+    ${[22,18,14].map(r=>`<circle cx="36" cy="36" r="${r}" fill="none" stroke="rgba(0,0,0,.18)"/>`).join("")}
+    <circle cx="36" cy="36" r="9" fill="#11141a" stroke="#3a404c" stroke-width="2"/></svg>
+    <div><b>${f?f.name:"Nog geen keuze"}</b><div class="muted" style="font-size:13px">${f?f.type:"Beantwoord de vragen"}</div></div>`;
+}
+
+function renderSide(){
+  $("#answerList").innerHTML = Object.keys(LBL).map(k=>`<li><span>${LBL[k]}</span><span>${st.a[k]?optText(k,st.a[k]):"—"}</span></li>`).join("")
+   + (st.hw && st.a.printer!=="none" ? `<li><span>Hardware</span><span style="text-align:right">${[st.hw.enclosed?"gesloten":"open",st.hw.chamber?"kamerverwarming":"",st.hw.hardened?"gehard":"messing",st.hw.dryer?"droger":"",st.hw.maxHotend+" °C"].filter(Boolean).join(" · ")}</span></li>`:"");
+  if(st.step<STEPS.length){
+    // live preview spool
+    const keys=Object.keys(st.a).filter(k=>k!=="printer");
+    if(keys.length){ const r=FILAMENTS.map(f=>({f,s:score(f,st.a)})).sort((a,b)=>b.s-a.s)[0]; renderSpool(r.f);} else renderSpool(null);
+  }
+}
+
+/* ================= CHART ================= */
+let sortKey="name", sortDir=1;
+function renderChart(){
+  const q=$("#q").value.toLowerCase(), t=$("#fType").value, pid=$("#fPrinter").value;
+  const hw = pid ? {...PRINTERS.find(p=>p.id===pid),dryer:true} : null;
+  let rows=FILAMENTS.filter(f=>(!q || (f.name+f.type+f.best).toLowerCase().includes(q)) && (!t||f.type===t));
+  rows.sort((a,b)=>{const x=a[sortKey],y=b[sortKey]; return (typeof x==="number"? (x-y):String(x).localeCompare(String(y)))*sortDir;});
+  const cols=[["name","Filament"],["type","Type"],["ease","Gemak"],["strength","Sterkte"],["heat","Hitte"],["outdoor","Buiten"],["flex","Flex"]];
+  $("#chartTable").innerHTML=`<thead><tr>${cols.map(([k,l])=>`<th data-k="${k}">${l}${sortKey===k?(sortDir>0?" ↑":" ↓"):""}</th>`).join("")}<th>Nodig</th><th>Nozzle / Bed</th><th>Beste voor</th></tr></thead>
+   <tbody>${rows.map(f=>{const c=hw?compat(f,hw):null;return `<tr style="${c&&!c.ok?"opacity:.45":""}">
+     <td><b>${f.name}</b>${c&&!c.ok?`<br><small style="color:var(--bad)">✕ ${c.issues.join(", ")}</small>`:""}</td><td class="muted">${f.type}</td>
+     <td>${dots(f.ease)}</td><td>${dots(f.strength)}</td><td>${dots(f.heat)}</td><td>${dots(f.outdoor)}</td><td>${dots(f.flex)}</td>
+     <td style="min-width:150px">${needsBadges(f)}</td><td class="muted" style="white-space:nowrap">${f.set.nozzle}<br>${f.set.bed}</td><td class="muted">${f.best}</td></tr>`}).join("")}</tbody>`;
+  $("#chartTable").querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(sortKey===k) sortDir*=-1; else {sortKey=k; sortDir=["name","type"].includes(k)?1:-1;} renderChart();});
+}
+function initChart(){
+  [...new Set(FILAMENTS.map(f=>f.type))].forEach(t=>$("#fType").insertAdjacentHTML("beforeend",`<option>${t}</option>`));
+  PRINTERS.filter(p=>!p.any).forEach(p=>$("#fPrinter").insertAdjacentHTML("beforeend",`<option value="${p.id}">${p.name}</option>`));
+  if(st.a.printer && st.a.printer!=="none") $("#fPrinter").value=st.a.printer;
+  ["#q","#fType","#fPrinter"].forEach(s=>$(s).addEventListener("input",renderChart));
+  renderChart();
+}
+
+/* ================= TIPS ================= */
+function renderTips(){
+  $("#tipsCard").innerHTML=`
+  <h2>Snelle keuzes</h2>
+  <table>
+   <tr><td><b>PLA vs PETG</b></td><td class="muted">Binnen en voor de looks → <b>Hyper PLA</b>. Moet het tegen warmte, vocht of klappen → <b>Hyper PETG</b> / <b>CR-PETG</b>.</td></tr>
+   <tr><td><b>Buiten & auto</b></td><td class="muted">PLA wordt zacht rond 55–60 °C (auto in de zomer!). Buiten in de zon → <b>HP ASA</b>. In de auto → <b>Hyper ABS</b> of <b>HP ASA</b> (gesloten printer), anders <b>Hyper PETG</b>.</td></tr>
+   <tr><td><b>Sterke onderdelen</b></td><td class="muted">Makkelijk: <b>Ender PLA+</b> of <b>Hyper PLA-CF</b>. Serieus: <b>Hyper PETG-CF</b>. Maximaal: <b>Hyper PC</b> of <b>Hyper PPA-CF</b> (K2 Pro/Plus).</td></tr>
+   <tr><td><b>Flexibel</b></td><td class="muted"><b>CR-TPU</b> / <b>HP-TPU</b> (95A). Langzaam, lage retractie, en niet door de CFS.</td></tr>
+   <tr><td><b>Props & fotoshoot</b></td><td class="muted">Mat ziet er op camera het best uit: <b>CR-PLA Matte</b>. Glans: <b>CR-Silk</b>. Houtlook: <b>CR-Wood</b> (schuren + beitsen).</td></tr>
+  </table>
+  <h2 style="margin-top:22px">Nozzles & drogen</h2>
+  <table>
+   <tr><td><b>Gehard stalen nozzle</b></td><td class="muted">Nodig voor alles met <b>-CF</b> en voor <b>Luminous</b> (glow-pigment schuurt messing kapot). K2-serie, K1C en K1 Max hebben dit standaard.</td></tr>
+   <tr><td><b>Drogen</b></td><td class="muted">PETG, TPU, PC en PPA-CF trekken vocht → stringing en bubbels. Droog vóór gebruik en print bij voorkeur direct uit een droger (bv. Creality Space Pi).</td></tr>
+   <tr><td><b>CFS</b></td><td class="muted">De CFS werkt alleen betrouwbaar met droge, stijve filamenten. TPU, CR-Wood, PC en PPA-CF via de externe spoelhouder.</td></tr>
+   <tr><td><b>Behuizing</b></td><td class="muted">ABS, ASA en PC alleen in een gesloten printer (K1/K2-serie). Deksel dicht, en ventileer de ruimte.</td></tr>
+  </table>`;
+}
+
+/* ================= UTIL ================= */
+function copy(t){
+  const done=()=>{const el=$("#toast");el.classList.add("on");setTimeout(()=>el.classList.remove("on"),1400);};
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(done).catch(()=>fallback(t,done)); else fallback(t,done);
+}
+function fallback(t,done){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}ta.remove();}
+
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  ["quiz","chart","tips"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+});
+
+function renderAll(){ renderQuiz(); renderSide(); }
+renderAll(); initChart(); renderTips();
+</script>
+</body>
+</html>

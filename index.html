@@ -151,8 +151,12 @@ const DEFAULTS = [
   {id:"booking", name:"Fotoshoot Boekingen", desc:"Shoots boeken, prijslijst en garderobe; aanvragen goedkeuren.",
    site:"", admin:""},
   {id:"review", name:"Reviews", desc:"Klanten laten een review en foto achter; omzetten naar een 9:16 Instagram-story.",
-   site:"https://thelightportraits.nl/review", admin:"https://review-rust-six.vercel.app/#beheer"}
+   site:"https://thelightportraits.nl/review", admin:"https://review-rust-six.vercel.app/#beheer"},
+  {id:"filament", name:"Filament Finder", desc:"Intern: welk Creality-filament past bij je print op de K2, met startinstellingen.",
+   site:"https://backoffice.thelightportraits.nl/filament/", admin:"https://backoffice.thelightportraits.nl/filament/"}
 ];
+// Apps die later zijn toegevoegd: eenmalig aan een bestaande opgeslagen lijst toevoegen.
+const ADDED_LATER = ["filament"];
 
 const $ = id => document.getElementById(id);
 let apps = [];
@@ -270,9 +274,24 @@ async function showDash(){
   try {
     const res = await api("/api/apps");
     storage = res.storage !== false;
-    if (Array.isArray(res.apps)) apps = res.apps;
+    if (Array.isArray(res.apps)) {
+      apps = res.apps;
+      await addLaterDefaults();
+    }
     render();
   } catch (err) { toast(err.message, true); }
+}
+async function addLaterDefaults(){
+  let seen = [];
+  try { seen = JSON.parse(localStorage.getItem("tlp-bo-added") || "[]"); } catch {}
+  const missing = ADDED_LATER.filter(id => !seen.includes(id) && !apps.some(a => a.id === id));
+  const mark = () => { try { localStorage.setItem("tlp-bo-added", JSON.stringify([...new Set([...seen, ...ADDED_LATER])])); } catch {} };
+  if (!missing.length || !storage) { mark(); return; }
+  const next = [...apps, ...DEFAULTS.filter(d => missing.includes(d.id)).map(a => ({ ...a }))];
+  try {
+    const res = await api("/api/apps", { method: "PUT", body: JSON.stringify({ apps: next }) });
+    apps = res.apps; mark();
+  } catch { apps = next; }
 }
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
