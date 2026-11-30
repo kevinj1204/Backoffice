@@ -155,10 +155,12 @@ const DEFAULTS = [
   {id:"filament", name:"Filament Finder", desc:"Intern: welk Creality-filament past bij je print op de K2, met startinstellingen.",
    site:"https://backoffice.thelightportraits.nl/filament/", admin:"https://backoffice.thelightportraits.nl/filament/"},
   {id:"stream", name:"Stream Calculator", desc:"Intern: snelheidstest en bitrate-advies voor livestreams, met encoder-instellingen per platform.",
-   site:"https://bitrate.thelightportraits.nl/", admin:"https://bitrate.thelightportraits.nl/"}
+   site:"https://bitrate.thelightportraits.nl/", admin:"https://bitrate.thelightportraits.nl/"},
+  {id:"blackfriday", name:"Black Friday Shoot", desc:"Black Friday-spel (27–29 nov 2026), nu offline. Deelnemers, codes en nieuwsbrief-CSV in het beheer; codes 12 maanden geldig.",
+   site:"https://blackfriday.thelightportraits.nl/", admin:"https://blackfriday.thelightportraits.nl/beheer.html"}
 ];
 // Apps die later zijn toegevoegd: eenmalig aan een bestaande opgeslagen lijst toevoegen.
-const ADDED_LATER = ["filament", "stream"];
+const ADDED_LATER = ["filament", "stream", "blackfriday"];
 
 const $ = id => document.getElementById(id);
 let apps = [];
